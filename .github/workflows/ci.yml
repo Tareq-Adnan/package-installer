@@ -42,14 +42,17 @@ jobs:
 
       - name: Verify Meson build
         run: |
-          meson setup build-meson --prefix=/usr
-          meson compile -C build-meson
-          DESTDIR="$PWD/build-meson/staging" meson install -C build-meson
+          meson setup ../build-meson --prefix=/usr
+          meson compile -C ../build-meson
+          meson test -C ../build-meson --verbose
+          DESTDIR="$PWD/../build-meson/staging" meson install -C ../build-meson
+          rm -rf ../build-meson
 
       - name: Build Debian package and run Lintian
         run: |
           git archive --format=tar.gz --prefix=package-installer-1.0.0/ \
             -o ../package-installer_1.0.0.orig.tar.gz HEAD -- ':!debian'
           dpkg-buildpackage -us -uc
+          dpkg-deb -c ../package-installer_*.deb
           lintian --pedantic -E -I ../package-installer_*.changes || true
           lintian -E -I ../package-installer_*.deb

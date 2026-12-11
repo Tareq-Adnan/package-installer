@@ -1,6 +1,7 @@
 #!/usr/bin/make -f
 
 export PYBUILD_NAME=package-installer
+export DEB_PYTHON_INSTALL_LAYOUT=deb
 
 %:
 	dh $@ --buildsystem=meson --with python3

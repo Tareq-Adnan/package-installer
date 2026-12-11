@@ -21,7 +21,14 @@ py_inst.install_sources(
     'package_installer/widgets.py',
     'package_installer/window.py',
   ],
+  pure: true,
   subdir: 'package_installer',
+)
+
+test(
+  'unittest',
+  py_inst,
+  args: ['-m', 'unittest', 'discover', '-s', meson.project_source_root() / 'tests', '-v'],
 )
 
 configure_file(
