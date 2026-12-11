@@ -54,5 +54,5 @@ jobs:
             -o ../package-installer_1.0.0.orig.tar.gz HEAD -- ':!debian'
           dpkg-buildpackage -us -uc
           dpkg-deb -c ../package-installer_*.deb
-          lintian --pedantic -E -I ../package-installer_*.changes || true
-          lintian -E -I ../package-installer_*.deb
+          lintian --profile debian --pedantic -E -I ../package-installer_*.changes || true
+          lintian --profile debian -E -I ../package-installer_*.deb

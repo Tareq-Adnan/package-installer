@@ -28,7 +28,18 @@ py_inst.install_sources(
 test(
   'unittest',
   py_inst,
-  args: ['-m', 'unittest', 'discover', '-s', meson.project_source_root() / 'tests', '-v'],
+  args: [
+    '-m',
+    'unittest',
+    'discover',
+    '-s',
+    meson.project_source_root() / 'tests',
+    '-t',
+    meson.project_source_root(),
+    '-v',
+  ],
+  env: {'PYTHONPATH': meson.project_source_root()},
+  workdir: meson.project_source_root(),
 )
 
 configure_file(
