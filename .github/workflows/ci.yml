@@ -18,9 +18,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             appstream \
+            build-essential \
             debhelper \
             desktop-file-utils \
             dh-python \
+            dpkg-dev \
             gettext \
             gir1.2-adw-1 \
             gir1.2-gdkpixbuf-2.0 \
