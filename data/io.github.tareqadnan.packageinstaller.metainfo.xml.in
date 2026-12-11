@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tareqadnan.packageinstaller</id>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Package Installer</name>
+  <summary>Install and manage local Debian packages</summary>
+  <description>
+    <p>
+      Package Installer is a lightweight GTK4 and Libadwaita utility for
+      inspecting, installing, upgrading, and removing local .deb packages on
+      Ubuntu and Debian systems.
+    </p>
+    <ul>
+      <li>Extracts embedded application icons and desktop metadata directly from .deb archives</li>
+      <li>Simulates dependency changes beforehand and warns before removing packages</li>
+      <li>Streams live APT installation progress with an expandable terminal log</li>
+      <li>Automatically follows the system Light and Dark theme</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.tareqadnan.packageinstaller.desktop</launchable>
+  <url type="homepage">https://github.com/Tareq-Adnan/package-installer</url>
+  <url type="bugtracker">https://github.com/Tareq-Adnan/package-installer/issues</url>
+  <developer id="io.github.tareqadnan">
+    <name>Tareq Adnan</name>
+  </developer>
+  <provides>
+    <binary>package-installer</binary>
+    <mediatype>application/vnd.debian.binary-package</mediatype>
+    <mediatype>application/x-deb</mediatype>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-12-11">
+      <description>
+        <p>Initial public release with GTK4/Libadwaita UI, embedded icon extraction, dry-run safety checks, and live APT log streaming.</p>
+      </description>
+    </release>
+  </releases>
+</component>

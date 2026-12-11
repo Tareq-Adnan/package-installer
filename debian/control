@@ -1,0 +1,41 @@
+Source: package-installer
+Section: utils
+Priority: optional
+Maintainer: Tareq Adnan <adnantareq2@gmail.com>
+Build-Depends:
+ appstream,
+ debhelper-compat (= 13),
+ desktop-file-utils,
+ dh-python,
+ gettext,
+ meson (>= 0.60.0),
+ ninja-build,
+ python3-all,
+Standards-Version: 4.6.2
+Homepage: https://github.com/Tareq-Adnan/package-installer
+Vcs-Browser: https://github.com/Tareq-Adnan/package-installer
+Vcs-Git: https://github.com/Tareq-Adnan/package-installer.git
+Rules-Requires-Root: no
+
+Package: package-installer
+Architecture: all
+Depends:
+ apt,
+ gir1.2-adw-1 (>= 1.4),
+ gir1.2-gdkpixbuf-2.0,
+ gir1.2-gtk-4.0 (>= 4.12),
+ pkexec,
+ polkitd,
+ python3-cairo,
+ python3-gi,
+ ${misc:Depends},
+ ${python3:Depends},
+Description: Modern GTK4/Libadwaita graphical installer for local .deb packages
+ Package Installer provides a lightweight GTK4 and Libadwaita user interface
+ for inspecting, installing, upgrading, and removing local Debian (.deb)
+ package archives.
+ .
+ It extracts embedded application icons and desktop metadata from .deb
+ packages, runs an unprivileged dry-run simulation to guard against
+ unexpected package removals, adapts dynamically to the system Light/Dark
+ theme, and streams live APT output inside an expandable terminal log.

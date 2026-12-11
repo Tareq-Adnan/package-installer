@@ -1,0 +1,53 @@
+name: CI & Packaging Check
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            appstream \
+            debhelper \
+            desktop-file-utils \
+            dh-python \
+            gettext \
+            gir1.2-adw-1 \
+            gir1.2-gdkpixbuf-2.0 \
+            gir1.2-gtk-4.0 \
+            lintian \
+            meson \
+            ninja-build \
+            python3-all \
+            python3-cairo \
+            python3-gi
+
+      - name: Run unit tests
+        run: make test
+
+      - name: Validate desktop and AppStream metadata
+        run: make validate
+
+      - name: Verify Meson build
+        run: |
+          meson setup build-meson --prefix=/usr
+          meson compile -C build-meson
+          DESTDIR="$PWD/build-meson/staging" meson install -C build-meson
+
+      - name: Build Debian package and run Lintian
+        run: |
+          git archive --format=tar.gz --prefix=package-installer-1.0.0/ \
+            -o ../package-installer_1.0.0.orig.tar.gz HEAD -- ':!debian'
+          dpkg-buildpackage -us -uc
+          lintian --pedantic -E -I ../package-installer_*.changes || true
+          lintian -E -I ../package-installer_*.deb

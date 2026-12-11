@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Package Installer
+Comment=Install and manage local .deb packages
+Exec=package-installer %f
+Icon=io.github.tareqadnan.packageinstaller
+Terminal=false
+Type=Application
+Categories=Settings;PackageManager;GTK;
+Keywords=deb;package;installer;apt;dpkg;
+MimeType=application/vnd.debian.binary-package;application/x-deb;
+StartupNotify=true
+StartupWMClass=io.github.tareqadnan.packageinstaller

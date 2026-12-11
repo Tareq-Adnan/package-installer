@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EB7FF"/>
+      <stop offset="100%" stop-color="#4A9AF5"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B8AE8"/>
+      <stop offset="100%" stop-color="#2567C7"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A6ED1"/>
+      <stop offset="100%" stop-color="#1B4FA3"/>
+    </linearGradient>
+    <linearGradient id="tapeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB144"/>
+      <stop offset="100%" stop-color="#F28522"/>
+    </linearGradient>
+    <linearGradient id="tapeSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9741C"/>
+      <stop offset="100%" stop-color="#CC5512"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle drop shadow -->
+  <ellipse cx="64" cy="112" rx="40" ry="8" fill="#000000" opacity="0.28"/>
+
+  <!-- Left face -->
+  <polygon points="18,40 64,64 64,112 18,88" fill="url(#leftFace)" stroke="#1E52A6" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Right face -->
+  <polygon points="110,40 64,64 64,112 110,88" fill="url(#rightFace)" stroke="#163F82" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Top face -->
+  <polygon points="64,16 110,40 64,64 18,40" fill="url(#topFace)" stroke="#3D89E0" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Orange tape across top -->
+  <polygon points="50,23 61,17.5 107,41.5 96,47.5" fill="url(#tapeTop)"/>
+
+  <!-- Orange tape down right face -->
+  <polygon points="84,53.5 96,47.5 96,74 84,80" fill="url(#tapeSide)"/>
+
+  <!-- Subtle center seam on top face -->
+  <line x1="41" y1="28" x2="87" y2="52" stroke="#1E5BA8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Crisp edge highlight -->
+  <polyline points="18,40 64,64 110,40" fill="none" stroke="#9FD0FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="64" y1="64" x2="64" y2="112" stroke="#9FD0FF" stroke-opacity="0.25" stroke-width="1.2"/>
+</svg>

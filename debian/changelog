@@ -1,0 +1,9 @@
+package-installer (1.0.0-1) unstable; urgency=medium
+
+  * Initial release.
+  * GTK4 + Libadwaita UI synchronized with system Light/Dark theme.
+  * Async .deb metadata and embedded icon extraction.
+  * Unprivileged apt-get -s dry-run dependency and removal guard.
+  * Live APT terminal output with failure classification and recovery.
+
+ -- Tareq Adnan <adnantareq2@gmail.com>  Fri, 11 Dec 2026 16:35:00 +0600

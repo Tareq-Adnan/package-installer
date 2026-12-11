@@ -1,0 +1,28 @@
+.TH PACKAGE-INSTALLER 1 "December 2026" "1.0.0" "User Commands"
+.SH NAME
+package-installer \- modern GTK4/Libadwaita GUI installer for local packages
+.SH SYNOPSIS
+.B package-installer
+[\fIFILE.deb\fR ...]
+.SH DESCRIPTION
+.B package-installer
+inspects local Debian binary package (\fI.deb\fR) files and presents an
+overview of the application icon, version, architecture, size, maintainer,
+and description before installing, upgrading, downgrading, or removing the
+package via \fBpkexec\fR and \fBapt-get\fR.
+.PP
+Before applying changes, an unprivileged dry-run simulation is performed to
+detect dependency removals or essential-package conflicts. During execution,
+live APT output is streamed inside an expandable terminal view.
+.SH OPTIONS
+.TP
+\fIFILE.deb\fR
+Optional path to one or more local \fI.deb\fR package files to open.
+If omitted, the window opens with a file picker and drag-and-drop area.
+.SH SEE ALSO
+.BR apt-get (8),
+.BR dpkg (1),
+.BR dpkg-deb (1),
+.BR pkexec (1)
+.SH AUTHOR
+Tareq Adnan <adnantareq2@gmail.com>

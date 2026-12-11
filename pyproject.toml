@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "package-installer"
+version = "1.0.0"
+description = "Modern GTK4 + Libadwaita GUI installer for local .deb packages"
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Tareq Adnan", email = "adnantareq2@gmail.com"}
+]
+dependencies = ["PyGObject>=3.42", "pycairo>=1.20"]
+
+[project.gui-scripts]
+package-installer = "package_installer.main:main"
