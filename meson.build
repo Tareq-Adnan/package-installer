@@ -17,6 +17,7 @@ py_inst.install_sources(
     'package_installer/deb_inspector.py',
     'package_installer/i18n.py',
     'package_installer/main.py',
+    'package_installer/mime_helper.py',
     'package_installer/theme.py',
     'package_installer/widgets.py',
     'package_installer/window.py',

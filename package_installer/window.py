@@ -27,6 +27,11 @@ from .deb_inspector import (
     load_deb_control_info,
 )
 from .i18n import _
+from .mime_helper import (
+    is_default_deb_handler,
+    is_desktop_entry_installed,
+    set_default_deb_handler,
+)
 from .widgets import RingSpinner, get_screen_bounds, texture_from_bytes
 
 
@@ -81,6 +86,16 @@ class PackageInstallerWindow(Adw.ApplicationWindow):
         drop_target = Gtk.DropTarget.new(Gio.File, Gdk.DragAction.COPY)
         drop_target.connect("drop", self._on_file_dropped)
         self.add_controller(drop_target)
+
+        self._default_banner = Adw.Banner.new(
+            _("Not set as default app for .deb files")
+        )
+        self._default_banner.set_button_label(_("Set as Default"))
+        self._default_banner.connect(
+            "button-clicked", self._on_set_default_clicked
+        )
+        self._refresh_default_banner()
+        root_box.append(self._default_banner)
 
         self._stack = Gtk.Stack()
         self._stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
@@ -442,6 +457,19 @@ class PackageInstallerWindow(Adw.ApplicationWindow):
 
         outer.append(btn_row)
         self._stack.add_named(outer, "result")
+
+    def _refresh_default_banner(self) -> None:
+        should_show = (
+            is_desktop_entry_installed() and not is_default_deb_handler()
+        )
+        self._default_banner.set_revealed(should_show)
+
+    def _on_set_default_clicked(self, _banner: Adw.Banner) -> None:
+        ok, msg = set_default_deb_handler()
+        if ok:
+            self._default_banner.set_revealed(False)
+        else:
+            self._show_error_dialog(_("Could Not Set Default App"), msg)
 
     def _on_choose_file_clicked(self, _btn: Gtk.Button) -> None:
         dialog = Gtk.FileDialog()

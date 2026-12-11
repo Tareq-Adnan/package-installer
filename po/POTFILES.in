@@ -3,4 +3,5 @@ data/io.github.tareqadnan.packageinstaller.metainfo.xml.in
 package_installer/apt_backend.py
 package_installer/deb_inspector.py
 package_installer/main.py
+package_installer/mime_helper.py
 package_installer/window.py
